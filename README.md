@@ -82,34 +82,3 @@ to explicitly launch the three policy simulations. See [reproduction](docs/REPRO
 | `scripts/release/` | Safe export, build, run, reproduction |
 | `docs/` | Methodology, installation, limitations, release checklist |
 
-## Limitations
-
-Architectural modeling does not establish numerical accuracy or circuit signoff.
-Bank-state savings omit uncharacterized transition/control/switch energy.
-Retention/wake parameters are inputs, not matched-node measurements.
-Representative-layer OPT/Llama runs are not full-model latency measurements.
-Raw traces and model binaries are not bundled. Cross-workload averages give each
-workload equal weight. See [remaining release gates](docs/RELEASE_STATUS.md).
-
-## Attribution and citation
-
-The upstream ONNXim MIT [LICENSE](LICENSE) is unchanged. Its original README is
-preserved in [docs/UPSTREAM_ONNXIM.md](docs/UPSTREAM_ONNXIM.md).
-Dependencies retain their own licenses; see [notices](THIRD_PARTY_NOTICES.md).
-
-Cite this software using [CITATION.cff](CITATION.cff), and cite
-[ONNXim](https://doi.org/10.1109/LCA.2024.3484648) when using the simulator.
-Credit ReGate and Slumber for inherited mechanisms and parameter provenance.
-Until publication details are confirmed:
-
-```bibtex
-@misc{greensa_artifact,
-  author = {Fenil Niteshbhai Shah and Devashree Tripathy and Aryabartta Sahu},
-  title = {GreenSA: Static Power Management for NPU Systolic Arrays},
-  howpublished = {Research software artifact; PDP 2027 submission}
-}
-```
-
-Report the artifact revision, policy/schema, config, model scope, trace, and
-parameters with new results. Do not attach private weights or technology files
-to issues. The preparation scripts never publish automatically.

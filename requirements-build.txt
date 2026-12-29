@@ -1,0 +1,3 @@
+# Historical Conan 1.x integration; use Python 3.10.
+conan==1.57.0
+cmake==3.22.1

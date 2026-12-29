@@ -1,0 +1,3 @@
+# Plotting target: Python 3.10/3.11. Validation uses the standard library.
+numpy==1.26.4
+matplotlib==3.8.4

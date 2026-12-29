@@ -1,0 +1,67 @@
+{
+  "reference": "artifact/data/comparisons/resnet18/comparison.json",
+  "scope": "one ResNet-18 workload; not certification of all paper results",
+  "sa_idle_percent": 53.636521859453474,
+  "pe_compute_idle_percent": 94.0153111304735,
+  "bank_results": [
+    {
+      "metric": "regate weight-bank static-energy saving (%)",
+      "archived": 66.73407838823209,
+      "new": 66.7390681749595,
+      "difference_pp": 0.0049897867274069085
+    },
+    {
+      "metric": "ours weight-bank static-energy saving (%)",
+      "archived": 96.01255307658913,
+      "new": 96.01591108931383,
+      "difference_pp": 0.0033580127247034852
+    }
+  ],
+  "runtime_cycles": {
+    "always_on": 471985,
+    "ours": 472536,
+    "regate": 472195
+  },
+  "signed_full_simulator_runtime_change_percent": {
+    "ours": 0.11674099812493122,
+    "regate": 0.04449293939425836
+  },
+  "pe_wake_only_fixed_order_penalty_percent": {
+    "regate": 0.04830661991377383,
+    "ours": 0.04830661991377383
+  },
+  "counters": {
+    "regate": {
+      "modeled_bank_wait_cycles": 706807,
+      "modeled_min_off_lockout_cycles": 0,
+      "modeled_min_off_lockout_events": 0,
+      "modeled_pe_wake_delay_cycles": 621,
+      "modeled_preload_bank_wake_delay_cycles": 8,
+      "modeled_preload_bank_wake_events": 8,
+      "modeled_preload_cycles": 105504,
+      "modeled_sa_completion_cycles": 1003394,
+      "preloads": 941,
+      "sa_instructions": 941
+    },
+    "ours": {
+      "modeled_bank_wait_cycles": 707178,
+      "modeled_min_off_lockout_cycles": 0,
+      "modeled_min_off_lockout_events": 0,
+      "modeled_pe_wake_delay_cycles": 621,
+      "modeled_preload_bank_wake_delay_cycles": 941,
+      "modeled_preload_bank_wake_events": 941,
+      "modeled_preload_cycles": 105504,
+      "modeled_sa_completion_cycles": 1003394,
+      "preloads": 941,
+      "sa_instructions": 941
+    }
+  },
+  "interpretation": [
+    "SA/PE idleness matches the paper's ResNet-18 values at displayed precision.",
+    "Bank saving changes by less than 0.005 percentage points for either policy.",
+    "The fixed-order replay accounts PE wakes only; it does not include preload-bank wakes.",
+    "Full-simulator runtime includes scheduling, memory and interconnect effects.",
+    "Additional GreenSA OFF-to-ON preload wakes remain after removing the lockout.",
+    "No paper figures, historical comparison records, or aggregate claims were changed."
+  ]
+}

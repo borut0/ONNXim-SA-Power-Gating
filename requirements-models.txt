@@ -1,0 +1,7 @@
+# Optional historical model export target; record hashes of generated graphs.
+torch==2.3.1
+torchvision==0.18.1
+transformers==4.40.1
+onnx==1.16.1
+onnxruntime==1.18.0
+optimum==1.19.0

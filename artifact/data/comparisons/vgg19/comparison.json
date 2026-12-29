@@ -1,0 +1,304 @@
+{
+  "beta_sensitivity": [
+    {
+      "beta": 0.1,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1682755.2146250003,
+        "regate": 2300771.360539063
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 26.861258641939266,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 80.16654493826807,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 7.284122700010684,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 72.88242223825739
+    },
+    {
+      "beta": 0.2,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1596365.6022187502,
+        "regate": 2832397.894046875
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 43.639076784586436,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 81.18475868710595,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 14.568245400021382,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 66.61651328708457
+    },
+    {
+      "beta": 0.3,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1509975.9898125,
+        "regate": 3364024.4275546875
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 55.114000438156665,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 82.20297243594382,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 21.852368100032045,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 60.350604335911775
+    },
+    {
+      "beta": 0.4,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1423586.37740625,
+        "regate": 3895650.9610625003
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 63.457034738605515,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 83.22118618478169,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 29.13649080004273,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 54.08469538473896
+    },
+    {
+      "beta": 0.5,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1337196.7650000001,
+        "regate": 4427277.494570313
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 69.79640949454917,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 84.23939993361957,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 36.42061350005343,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 47.81878643356614
+    },
+    {
+      "beta": 0.6,
+      "normalized_net_sa_energy_in_reference_core_cycles": {
+        "always_on": 8484428,
+        "ours": 1250807.15259375,
+        "regate": 4958904.028078125
+      },
+      "ours_additional_net_sa_energy_saving_percent_vs_regate": 74.77654043087998,
+      "ours_net_sa_energy_saving_percent_vs_always_on": 85.25761368245743,
+      "ours_net_sa_energy_saving_percentage_point_gain_vs_regate": 43.7047362000641,
+      "regate_net_sa_energy_saving_percent_vs_always_on": 41.552877482393335
+    }
+  ],
+  "beta_two_bank_static_power_share_sweep": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "energy_scope": "SA static leakage plus PE transition energy represented by the published 47-cycle BET; weight-bank transition, dynamic, controller, selector, and preload energy excluded",
+  "evidence_class": "functional timing with PE-BET transition energy and assumed static power ratios",
+  "fixed_sa_order_serial_scenario": {
+    "assumption": "every inserted PE(0,0) delay shifts all later SA work and the same core's endpoint; memory and non-SA scheduling remain unmodeled",
+    "exact_end_to_end_causal_replay": false,
+    "kind": "fixed SA order, serial no-overlap analytical scenario",
+    "ours_horizon_cycles": 2123302,
+    "ours_scenario_performance_penalty_percent": 0.10348369978505634,
+    "per_core": [
+      {
+        "core_id": 0,
+        "ours_explicit_wake_events": 1575,
+        "ours_lockout_events": 0,
+        "ours_serial_endpoint_cycles": 2122682,
+        "ours_serial_policy_delay_cycles": 1575,
+        "reference_core_cycles": 2121107,
+        "regate_explicit_wake_events": 1575,
+        "regate_serial_endpoint_cycles": 2122682,
+        "regate_serial_policy_delay_cycles": 1575
+      },
+      {
+        "core_id": 1,
+        "ours_explicit_wake_events": 2099,
+        "ours_lockout_events": 0,
+        "ours_serial_endpoint_cycles": 2123206,
+        "ours_serial_policy_delay_cycles": 2099,
+        "reference_core_cycles": 2121107,
+        "regate_explicit_wake_events": 2099,
+        "regate_serial_endpoint_cycles": 2123206,
+        "regate_serial_policy_delay_cycles": 2099
+      },
+      {
+        "core_id": 2,
+        "ours_explicit_wake_events": 2195,
+        "ours_lockout_events": 0,
+        "ours_serial_endpoint_cycles": 2123302,
+        "ours_serial_policy_delay_cycles": 2195,
+        "reference_core_cycles": 2121107,
+        "regate_explicit_wake_events": 2195,
+        "regate_serial_endpoint_cycles": 2123302,
+        "regate_serial_policy_delay_cycles": 2195
+      },
+      {
+        "core_id": 3,
+        "ours_explicit_wake_events": 1999,
+        "ours_lockout_events": 0,
+        "ours_serial_endpoint_cycles": 2123106,
+        "ours_serial_policy_delay_cycles": 1999,
+        "reference_core_cycles": 2121107,
+        "regate_explicit_wake_events": 1999,
+        "regate_serial_endpoint_cycles": 2123106,
+        "regate_serial_policy_delay_cycles": 1999
+      }
+    ],
+    "reference_horizon_cycles": 2121107,
+    "regate_horizon_cycles": 2123302,
+    "regate_scenario_performance_penalty_percent": 0.10348369978505634
+  },
+  "matched_sa_work_validation_pass": true,
+  "model": "matched two-bank functional SA timing comparison",
+  "observed_cores": 4,
+  "observed_horizon_interpretation": "independent full-simulator schedules; a negative difference may reflect changed scheduling or contention and is not an isolated power-policy speedup",
+  "observed_ours_horizon_delta_percent": -2.1705175646490216,
+  "observed_regate_horizon_delta_percent": -2.1705175646490216,
+  "ours_horizon_cycles": 2075068,
+  "ours_minimum_off_interval_cycles": 48,
+  "pe_break_even_cycles": 47,
+  "physical_bank_wake_feasibility": "assumed: DS weight-bank wake is fully hidden by PE wake; circuit timing is not established",
+  "reference_horizon_cycles": 2121107,
+  "regate_horizon_cycles": 2075068,
+  "regate_mask_policy": "delayed",
+  "runs_at_representative_beta_0_1": {
+    "always_on": {
+      "array_columns": 128,
+      "array_rows": 128,
+      "beta_two_bank_static_power_share": 0.1,
+      "mask_policy": "delayed",
+      "normalized_gross_static_energy_in_always_on_core_cycles": 8484428,
+      "normalized_net_sa_energy_in_always_on_core_cycles": 8484428,
+      "normalized_static_energy_in_always_on_core_cycles": 8484428,
+      "observed_cores": 4,
+      "our_weight_bank_cycles": {
+        "capacity": 278017736704,
+        "ds": 23061374464,
+        "off": 235035706368,
+        "on": 19920655872
+      },
+      "pe_break_even_cycles": 47,
+      "pe_logic_cycles": {
+        "capacity": 139008868352,
+        "off": 119376805888,
+        "on": 19632062464
+      },
+      "pe_low_power_episodes": 128598784,
+      "pe_transition_energy_equivalent_always_on_core_cycles": 0,
+      "policy": "always_on",
+      "regate_weight_bank_cycles": {
+        "capacity": 278017736704,
+        "off": 39717550272,
+        "on": 19989210816,
+        "w_on": 218310975616
+      },
+      "sa_events": 9082,
+      "schema_version": 2,
+      "shared_horizon_cycles": 2121107,
+      "simulator_counters": {
+        "modeled_bank_wait_cycles": 1714004,
+        "modeled_min_off_lockout_cycles": 0,
+        "modeled_min_off_lockout_events": 0,
+        "modeled_pe_wake_delay_cycles": 0,
+        "modeled_preload_cycles": 1145600,
+        "modeled_sa_completion_cycles": 4303494,
+        "preloads": 9082,
+        "sa_instructions": 9082
+      },
+      "weight_bank_transition_energy_assumption": "zero; uncharacterized",
+      "weight_bytes_per_bank": 32768,
+      "within_run_gross_static_saving_percent": 0.0,
+      "within_run_net_sa_energy_saving_percent": 0.0
+    },
+    "ours": {
+      "array_columns": 128,
+      "array_rows": 128,
+      "beta_two_bank_static_power_share": 0.1,
+      "mask_policy": "delayed",
+      "normalized_gross_static_energy_in_always_on_core_cycles": 1360700.972296875,
+      "normalized_net_sa_energy_in_always_on_core_cycles": 1682755.2146250003,
+      "normalized_static_energy_in_always_on_core_cycles": 1682755.2146250003,
+      "observed_cores": 4,
+      "our_weight_bank_cycles": {
+        "capacity": 271983312896,
+        "ds": 23194027264,
+        "off": 228867587584,
+        "on": 19921698048
+      },
+      "pe_break_even_cycles": 47,
+      "pe_logic_cycles": {
+        "capacity": 135991656448,
+        "off": 116359593984,
+        "on": 19632062464
+      },
+      "pe_low_power_episodes": 128598784,
+      "pe_transition_energy_equivalent_always_on_core_cycles": 357838.04703124997,
+      "policy": "ours",
+      "regate_weight_bank_cycles": {
+        "capacity": 271983312896,
+        "off": 39808592704,
+        "on": 19990252992,
+        "w_on": 212184467200
+      },
+      "sa_events": 9082,
+      "schema_version": 2,
+      "shared_horizon_cycles": 2075068,
+      "simulator_counters": {
+        "modeled_bank_wait_cycles": 1718034,
+        "modeled_min_off_lockout_cycles": 0,
+        "modeled_min_off_lockout_events": 0,
+        "modeled_pe_wake_delay_cycles": 7868,
+        "modeled_preload_cycles": 1145600,
+        "modeled_sa_completion_cycles": 4303494,
+        "preloads": 9082,
+        "sa_instructions": 9082
+      },
+      "weight_bank_transition_energy_assumption": "zero; uncharacterized",
+      "weight_bytes_per_bank": 32768,
+      "within_run_gross_static_saving_percent": 83.60654961311057,
+      "within_run_net_sa_energy_saving_percent": 79.72650517205942
+    },
+    "regate": {
+      "array_columns": 128,
+      "array_rows": 128,
+      "beta_two_bank_static_power_share": 0.1,
+      "mask_policy": "delayed",
+      "normalized_gross_static_energy_in_always_on_core_cycles": 1978717.1182109374,
+      "normalized_net_sa_energy_in_always_on_core_cycles": 2300771.360539063,
+      "normalized_static_energy_in_always_on_core_cycles": 2300771.360539063,
+      "observed_cores": 4,
+      "our_weight_bank_cycles": {
+        "capacity": 271983312896,
+        "ds": 23194027264,
+        "off": 228867587584,
+        "on": 19921698048
+      },
+      "pe_break_even_cycles": 47,
+      "pe_logic_cycles": {
+        "capacity": 135991656448,
+        "off": 116359593984,
+        "on": 19632062464
+      },
+      "pe_low_power_episodes": 128598784,
+      "pe_transition_energy_equivalent_always_on_core_cycles": 357838.04703124997,
+      "policy": "regate",
+      "regate_weight_bank_cycles": {
+        "capacity": 271983312896,
+        "off": 39808592704,
+        "on": 19990252992,
+        "w_on": 212184467200
+      },
+      "sa_events": 9082,
+      "schema_version": 2,
+      "shared_horizon_cycles": 2075068,
+      "simulator_counters": {
+        "modeled_bank_wait_cycles": 1718034,
+        "modeled_min_off_lockout_cycles": 0,
+        "modeled_min_off_lockout_events": 0,
+        "modeled_pe_wake_delay_cycles": 7868,
+        "modeled_preload_cycles": 1145600,
+        "modeled_sa_completion_cycles": 4303494,
+        "preloads": 9082,
+        "sa_instructions": 9082
+      },
+      "weight_bank_transition_energy_assumption": "zero; uncharacterized",
+      "weight_bytes_per_bank": 32768,
+      "within_run_gross_static_saving_percent": 76.16081595626099,
+      "within_run_net_sa_energy_saving_percent": 72.28077151520984
+    }
+  },
+  "state_partition_validation_pass": true,
+  "weight_bank_transition_energy_assumption": "zero for both matched two-bank policies; uncharacterized and must be sensitivity-tested later",
+  "whole_workload_identity_status": "not independently certified: run the same model/config/trace in all three modes; emitted records verify only an SA instruction multiset"
+}

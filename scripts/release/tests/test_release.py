@@ -42,6 +42,35 @@ class ReleaseEvidenceTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reproduce.read_rows(Path(directory))
 
+    def test_paper_figure_checksums(self):
+        import hashlib
+        base = ROOT / "docs/figures"
+        doc = json.loads((base / "provenance.json").read_text())
+        self.assertEqual(doc["workload_count"], 15)
+        self.assertEqual(set(doc["figures"]), {
+            "bank_control", "pe_architecture", "activation_wave", "power_states",
+            "idleness", "bank_saving", "bank_states", "ablation"})
+        for figure in doc["figures"].values():
+            for name, expected in figure["outputs_sha256"].items():
+                data = (base / name).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
+                if name.endswith(".png"):
+                    self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+                else:
+                    self.assertTrue(data.startswith(b"%PDF-"))
+                    self.assertEqual(expected, figure["source_sha256"])
+        self.assertEqual(hashlib.sha256((base / "idleness_15.csv").read_bytes()).hexdigest(),
+                         doc["idleness_csv_sha256"])
+
+    def test_readme_local_links(self):
+        import re
+        readme = (ROOT / "README.md").read_text()
+        references = re.findall(r'\]\(([^)]+)\)|src="([^"]+)"', readme)
+        for markdown, image in references:
+            target = markdown or image
+            if not target.startswith(("http:", "https:", "#")):
+                self.assertTrue((ROOT / target.split("#")[0]).is_file(), target)
+
 
 if __name__ == "__main__":
     unittest.main()

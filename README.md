@@ -9,8 +9,7 @@ This repository contains the ONNXim-based implementation, analysis tools,
 paper-result data, diagrams, and reproduction instructions for the PDP 2027 work.
 
 [Results](#results) · [Installation](docs/INSTALL.md) ·
-[Reproduction](docs/REPRODUCIBILITY.md) ·
-[Validation](artifact/validation/resnet18_schema4/paper_consistency.md)
+[Reproduction](docs/REPRODUCIBILITY.md)
 
 ## Research idea
 
@@ -38,6 +37,22 @@ mapping- and lifetime-aware bank management.
 <p align="center">
   <img src="docs/figures/pe_architecture.png" width="900" alt="GreenSA PE architecture showing independent weight-bank and compute-path power control">
 </p>
+
+<details>
+<summary>Activation-wave operation and power-state transitions</summary>
+
+<p align="center">
+  <img src="docs/figures/activation_wave.png" width="1000" alt="PE computation and selected-weight-bank states as input data moves through the array">
+</p>
+
+The compute path and selected bank wake for computation. After use, a bank
+enters Deep Sleep if another consumer remains, or OFF after its final use.
+
+<p align="center">
+  <img src="docs/figures/power_states.png" width="700" alt="Finite-state machines for the PE compute path and a weight bank">
+</p>
+
+</details>
 
 ## Results
 
@@ -84,11 +99,9 @@ Final-use detection contributes most of the reduction.
 
 </details>
 
-Figures visualize archived paper data. Current schema-4 code removes the forced
-minimum-OFF interval. A fresh Docker ResNet-18 check passed 113 Python accounting
-tests and 16 selected C++ tests; its idleness and bank saving closely match the
-paper data. See the [validation report](artifact/validation/resnet18_schema4/paper_consistency.md)
-for the separately measured runtime and PE-wake-only replay results.
+The figures above are rendered directly from the supplied paper's figure PDFs,
+with their layout, labels, and plotted values preserved. Source and output
+checksums are recorded in [figure provenance](docs/figures/provenance.json).
 
 ## Quick start
 
@@ -133,9 +146,8 @@ start the three policy runs. OPT/Llama dimensional configurations with
 | `configs/`, `traces/` | Hardware configurations and request inputs |
 | `power_model/` | State accounting, comparison tools, Python tests |
 | `artifact/data/` | Archived comparisons and checksummed provenance |
-| `artifact/validation/` | Current ResNet-18 validation and paper comparison |
 | `docs/figures/` | README diagrams, plots, and figure provenance |
-| `scripts/release/` | Reproduction, preflight, validation, and export tools |
+| `scripts/release/` | Reproduction, preflight, figure-rendering, and export tools |
 
 ## Attribution and citation
 

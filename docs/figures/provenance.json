@@ -1,17 +1,69 @@
 {
-  "scope": "GreenSA README visuals; no new simulation",
-  "paper": "2026_MTP_Fenil_Paper1_PDP_Camera_Ready_.pdf",
-  "inputs_sha256": {
-    "idleness": "a50c54280e351e13bde351c9e775eb5f172ac563fff8f376ff5915471b7fcdee",
-    "camera_ready_pdf": "91fd00c14c8976854024958293472881a2069181e3bd56f629698b0bd7bb364a",
-    "GreenSA_weight_bank_control.pdf": "544f83b8a843957c90e797c2c385e578d67cfee79709db34c904b771d66a340f",
-    "circuit_block_diagram.pdf": "3db8e26d5ee118e282f8821cf5a69a7eac818643f528e68a365260426173685d",
-    "bank_states.pdf": "4a70bbc9f24d3fce070a93b962757903b0195f31fb11d7a7c4ddac94e7ccb848",
-    "bank_saving.pdf": "e712fa8c302dc68d57003b39f74b9ed8bb287b3eef6e532315595310165198e6",
-    "ablation.pdf": "e50b202ced71a354b893b5644f208fd29ad3d4b3830db484e9a76a65df2506b0"
+  "scope": "Direct renders of supplied GreenSA paper figures; no new simulation",
+  "rendering": "pdftoppm, first page, PNG, longest side 2200 pixels; no restyling",
+  "figures": {
+    "bank_control": {
+      "source": "GreenSA_weight_bank_control.pdf",
+      "source_sha256": "544f83b8a843957c90e797c2c385e578d67cfee79709db34c904b771d66a340f",
+      "outputs_sha256": {
+        "bank_control.png": "39fe3830b3b07ffe7c2a802dfdc7869e71dab5b70cc7ddf81737481d46a884fa"
+      }
+    },
+    "pe_architecture": {
+      "source": "circuit_block_diagram.pdf",
+      "source_sha256": "3db8e26d5ee118e282f8821cf5a69a7eac818643f528e68a365260426173685d",
+      "outputs_sha256": {
+        "pe_architecture.png": "5549187f65316b04405fd0fdc2e6c79247f2739fe4759ba0114710e9ab5c36e9"
+      }
+    },
+    "activation_wave": {
+      "source": "matmul.pdf",
+      "source_sha256": "56539c8dbae578901a06a32776496733be8051fb7caf0fde0faa123cd7a0f1d9",
+      "outputs_sha256": {
+        "activation_wave.png": "7bb138e32dd885f57272672114e64ede17cee9c09d4236cc3d50d25ac424a731"
+      }
+    },
+    "power_states": {
+      "source": "new_fsm.pdf",
+      "source_sha256": "184c9633295445694f96dc8e7e2833a4fac5a569d9f11d040697beb78f507054",
+      "outputs_sha256": {
+        "power_states.png": "cb014139acb71208a9f24e2149bcff0b6914aba8a39fe1c033bc26ed10266fc7"
+      }
+    },
+    "idleness": {
+      "source": "05_idleness_results.pdf",
+      "source_sha256": "3bb2c2fba189bf26e73541a5362d82044cbef9a0421c762b1457c5a40bf59a38",
+      "outputs_sha256": {
+        "idleness.png": "1c1ac1d6b7a9e44df6ad5afba54f34ba89d1055ea17c75e735efaf9f9bf4ffad",
+        "idleness.pdf": "3bb2c2fba189bf26e73541a5362d82044cbef9a0421c762b1457c5a40bf59a38"
+      }
+    },
+    "bank_saving": {
+      "source": "temporary_completed_bank_static_saving.pdf",
+      "source_sha256": "44f7e98d69407dc9101a767488a1de343b00f16bc081499f87ce68c18e8d795d",
+      "outputs_sha256": {
+        "bank_saving.png": "07f832fe1a5aebe5951233c21d86d6e4fcca18c651f07e93c7b1278778216d86",
+        "bank_saving.pdf": "44f7e98d69407dc9101a767488a1de343b00f16bc081499f87ce68c18e8d795d"
+      }
+    },
+    "bank_states": {
+      "source": "temporary_completed_bank_residency.pdf",
+      "source_sha256": "09acfe0589d5cd4607bc6776a383900f585d265728b97dd26680962c6f9e4387",
+      "outputs_sha256": {
+        "bank_states.png": "68cd729781010f9d66a9e58c9c3fe89cb63d72d6da44c9b745fc4b63ba27c48d",
+        "bank_states.pdf": "09acfe0589d5cd4607bc6776a383900f585d265728b97dd26680962c6f9e4387"
+      }
+    },
+    "ablation": {
+      "source": "greensa_ablation_stacked.pdf",
+      "source_sha256": "cbd8099789ae4c52bac08d3ee922e45c2a1164b728c5af6736832a6c4770e9b0",
+      "outputs_sha256": {
+        "ablation.png": "54744b19fd5dc331a9f740ead388199173e33428cf2db24f56b9a7acdd70dd63",
+        "ablation.pdf": "cbd8099789ae4c52bac08d3ee922e45c2a1164b728c5af6736832a6c4770e9b0"
+      }
+    }
   },
-  "diagrams": "Rendered from author-provided GreenSA figure PDFs; no paper pages uploaded.",
-  "results": "Rendered from archived paper-backing comparisons and the 15-workload idleness CSV.",
+  "idleness_csv_sha256": "a465581f3463d81756729ab3b630d0bd573c7fa5f550301001a2e657ca8f1a55",
   "workload_count": 15,
   "bank_mean_saving_percent": {
     "greensa": 93.26345328455874,

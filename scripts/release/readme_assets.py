@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare README visuals from provided GreenSA diagrams and archived results."""
+"""Render supplied paper figures for the README without restyling their contents."""
 import argparse
 import csv
 import hashlib
@@ -8,75 +8,69 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from reproduce import read_rows, plots
+from reproduce import read_rows
 
 ROOT = Path(__file__).resolve().parents[2]
+# Diagram PDFs can contain editor metadata, so publish only their PNG previews.
+# Result PDFs are original vector plots, not regenerated approximations.
+FIGURES = (
+    ("GreenSA_weight_bank_control.pdf", "bank_control", False),
+    ("circuit_block_diagram.pdf", "pe_architecture", False),
+    ("matmul.pdf", "activation_wave", False),
+    ("new_fsm.pdf", "power_states", False),
+    ("05_idleness_results.pdf", "idleness", True),
+    ("temporary_completed_bank_static_saving.pdf", "bank_saving", True),
+    ("temporary_completed_bank_residency.pdf", "bank_states", True),
+    ("greensa_ablation_stacked.pdf", "ablation", True),
+)
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--diagram-source", type=Path)
-    parser.add_argument("--paper", type=Path)
-    parser.add_argument("--idleness-csv", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True,
+                        help="new output directory; existing directories are not overwritten")
+    parser.add_argument("--paper-figures", type=Path, required=True,
+                        help="figure directory of the supplied paper project")
+    parser.add_argument("--idleness-csv", type=Path,
+                        default=ROOT / "docs/figures/idleness_15.csv")
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=False)
-    inputs = {"idleness": hashlib.sha256(args.idleness_csv.read_bytes()).hexdigest()}
-    if args.paper:
-        inputs["camera_ready_pdf"] = hashlib.sha256(args.paper.read_bytes()).hexdigest()
-    if args.diagram_source:
-        if not shutil.which("pdftoppm"):
-            raise RuntimeError("pdftoppm is required to render provided PDF diagrams")
-        for source, target in (("GreenSA_weight_bank_control.pdf", "bank_control"),
-                               ("circuit_block_diagram.pdf", "pe_architecture")):
-            path = args.diagram_source / source
-            inputs[source] = hashlib.sha256(path.read_bytes()).hexdigest()
-            subprocess.run(["pdftoppm", "-f", "1", "-singlefile", "-scale-to", "1800",
-                            "-png", str(path), str(args.output / target)], check=True)
-    rows = read_rows(ROOT / "artifact/data/comparisons")
-    plots(rows, args.output)
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    import numpy as np
+    if not shutil.which("pdftoppm"):
+        raise RuntimeError("pdftoppm is required to render the supplied figure PDFs")
+    for source, _, _ in FIGURES:
+        if not (args.paper_figures / source).is_file():
+            raise FileNotFoundError(f"missing supplied figure: {source}")
     with args.idleness_csv.open() as stream:
         data = [row for row in csv.DictReader(stream) if row["workload"] != "Average"]
-    if len(data) != 15:
-        raise ValueError("expected the paper's 15 idleness workloads")
-    keys = ("sa_idle_percent", "pe_compute_idle_percent")
-    average = dict(workload="Average", **{key: sum(float(row[key]) for row in data) / len(data)
-                                        for key in keys})
-    public_data = [{key: row[key] for key in ("workload",) + keys} for row in data]
+    if len(data) != 15 or len({row["workload"] for row in data}) != 15:
+        raise ValueError("expected 15 distinct paper idleness workloads")
+    rows = read_rows(ROOT / "artifact/data/comparisons")
+    args.output.mkdir(parents=True, exist_ok=False)
+    figures = {}
+    for source, target, vector in FIGURES:
+        path = args.paper_figures / source
+        subprocess.run(["pdftoppm", "-f", "1", "-singlefile", "-scale-to", "2200",
+                        "-png", str(path), str(args.output / target)], check=True)
+        files = {target + ".png": sha256(args.output / (target + ".png"))}
+        if vector:
+            destination = args.output / (target + ".pdf")
+            shutil.copyfile(path, destination)
+            files[destination.name] = sha256(destination)
+        figures[target] = {"source": source, "source_sha256": sha256(path),
+                           "outputs_sha256": files}
+    columns = ("workload", "sa_idle_percent", "pe_compute_idle_percent")
     with (args.output / "idleness_15.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=("workload",) + keys)
+        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(public_data)
-    data.append(average)
-    x = np.arange(len(data))
-    fig, ax = plt.subplots(figsize=(9, 3.6))
-    for offset, key, label, color in (
-            (-0.18, keys[0], "SA idle", "#7B959C"),
-            (0.18, keys[1], "PE idle", "#D99225")):
-        values = [float(row[key]) for row in data]
-        ax.bar(x + offset, values, .36, label=label, color=color,
-               edgecolor="black", linewidth=.5)
-    labels = [str(row["workload"]).replace("Wide-ResNet-50-2", "WRN-50-2") for row in data]
-    ax.set_xticks(x, labels, rotation=60, ha="right")
-    ax.set_ylabel("Idleness (%)")
-    ax.set_ylim(0, 105)
-    ax.legend(ncol=2, frameon=False)
-    fig.tight_layout()
-    fig.savefig(args.output / "idleness.png", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-    for pdf in args.output.glob("*.pdf"):
-        # Keep vector result plots as optional downloadable scientific figures.
-        inputs[pdf.name] = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        writer.writerows(data)
     metadata = {
-        "scope": "GreenSA README visuals; no new simulation",
-        "paper": args.paper.name if args.paper else None,
-        "inputs_sha256": inputs,
-        "diagrams": "Rendered from author-provided GreenSA figure PDFs; no paper pages uploaded.",
-        "results": "Rendered from archived paper-backing comparisons and the 15-workload idleness CSV.",
+        "scope": "Direct renders of supplied GreenSA paper figures; no new simulation",
+        "rendering": "pdftoppm, first page, PNG, longest side 2200 pixels; no restyling",
+        "figures": figures,
+        "idleness_csv_sha256": sha256(args.output / "idleness_15.csv"),
         "workload_count": len(rows),
         "bank_mean_saving_percent": {key: sum(row[key] for row in rows) / len(rows)
                                     for key in ("greensa", "regate")},

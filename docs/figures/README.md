@@ -1,28 +1,36 @@
 # README figures
 
-These are GreenSA visuals supplied or requested by the project owner.
+These previews are rendered directly from the figure PDFs in the paper project
+supplied by the project owner. They preserve the paper's layout, typography,
+and plotted values rather than restyling the charts for the README.
 No complete paper page, author-email block, or third-party NPU architecture
-figure is included. Input hashes are in provenance.json.
+figure is included. Input and output hashes are in `provenance.json`.
 
 - bank_control.png: author-provided mapping/lifetime diagram.
 - pe_architecture.png: author-provided GreenSA PE block diagram.
+- activation_wave.png: PE and selected-bank operation as input data propagates.
+- power_states.png: PE compute-path and weight-bank state transitions.
 - idleness.png: the paper's 15-workload SA/PE idleness values.
 - bank_saving.png: archived matched-policy bank-saving comparisons.
 - bank_states.png: ON/Deep Sleep/OFF bank-cycle fractions.
 - ablation.png: fixed-trace mapping/retention/final-use decomposition.
 
-Chart layout and labels are formatted for the README; underlying numerical
-values are unchanged. The camera-ready input used to verify the paper title and
-results is identified by filename and SHA-256, not bundled.
+The four result-chart PDFs are also included as vector downloads. The diagram
+PDFs are not bundled; their PNG previews avoid carrying draw.io editor metadata.
 
 Regenerate result charts:
 
     python3 scripts/release/reproduce.py --output artifacts/plots --plots
 
-Regenerate README charts using the compact idleness data:
+Render the supplied paper figures (requires Poppler's `pdftoppm`):
 
-    python3 scripts/release/readme_assets.py --output artifacts/readme-figures --idleness-csv docs/figures/idleness_15.csv
+```sh
+python3 scripts/release/readme_assets.py \
+  --paper-figures path/to/paper/figures \
+  --output artifacts/readme-figures
+```
 
-To also render the original diagrams, supply --diagram-source with the directory
-containing GreenSA_weight_bank_control.pdf and circuit_block_diagram.pdf.
-The original PDFs are not required to view the PNG previews on GitHub.
+The source filenames are listed in `provenance.json`. The external paper project
+is needed only to re-render these exact previews, not to run the analysis or
+view the figures on GitHub. Numerical result reproduction uses the archived
+comparison data and does not depend on the paper project.

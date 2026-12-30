@@ -1,0 +1,20 @@
+{
+  "scope": "GreenSA README visuals; no new simulation",
+  "paper": "2026_MTP_Fenil_Paper1_PDP_Camera_Ready_.pdf",
+  "inputs_sha256": {
+    "idleness": "a50c54280e351e13bde351c9e775eb5f172ac563fff8f376ff5915471b7fcdee",
+    "camera_ready_pdf": "91fd00c14c8976854024958293472881a2069181e3bd56f629698b0bd7bb364a",
+    "GreenSA_weight_bank_control.pdf": "544f83b8a843957c90e797c2c385e578d67cfee79709db34c904b771d66a340f",
+    "circuit_block_diagram.pdf": "3db8e26d5ee118e282f8821cf5a69a7eac818643f528e68a365260426173685d",
+    "bank_states.pdf": "4a70bbc9f24d3fce070a93b962757903b0195f31fb11d7a7c4ddac94e7ccb848",
+    "bank_saving.pdf": "e712fa8c302dc68d57003b39f74b9ed8bb287b3eef6e532315595310165198e6",
+    "ablation.pdf": "e50b202ced71a354b893b5644f208fd29ad3d4b3830db484e9a76a65df2506b0"
+  },
+  "diagrams": "Rendered from author-provided GreenSA figure PDFs; no paper pages uploaded.",
+  "results": "Rendered from archived paper-backing comparisons and the 15-workload idleness CSV.",
+  "workload_count": 15,
+  "bank_mean_saving_percent": {
+    "greensa": 93.26345328455874,
+    "regate": 20.40655384741372
+  }
+}

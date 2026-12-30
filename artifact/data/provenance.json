@@ -1,0 +1,34 @@
+{
+  "scope": "archived compact comparisons; original logs not bundled",
+  "source": "stopped happy_noether:/workspace/ONNXim/power_model/final_experiments/booksim2_128gb",
+  "opt_66b": "comparison unavailable; deliberately excluded",
+  "ds_ratio": 0.42,
+  "files": {
+    "comparisons/alexnet/comparison.json": "3e4df7ad36c94ad30af35294f7b3501419e2c87ce74ed8104553b7b27fc01db7",
+    "comparisons/gpt2/comparison.json": "c8807c972037ffa3db862259cd7379a0bbf1a23d333f88b642c1b2556d3f952b",
+    "comparisons/resnet18/comparison.json": "2e24613c8657465518a92c1d4f83cdff48d171e3984a8ecde24fa01e16f2f0a4",
+    "comparisons/resnet34/comparison.json": "03191e527cdb18412c27546bbeee656f92088ae5bc298a996cced1c31d8c84e6",
+    "comparisons/resnet50/comparison.json": "920ea144add63a23152f40d75d2ac35adfc6909f0ffca09dfd1e40196723105c",
+    "comparisons/resnet101/comparison.json": "c0572ee0f23da5e55e22c3e5d9399d218a2fa88a31c7526aa13571328e6cac38",
+    "comparisons/vgg11/comparison.json": "3f765ebecc9e7692452cdaa2f6d9a32bb2b752c4674adcc03b812fef539716bf",
+    "comparisons/vgg16/comparison.json": "89b35b59f05b7ddc7a6a98fb4850760298af3f72046a1098fea8cee52682ce86",
+    "comparisons/vgg19/comparison.json": "568c55d256a2c400021ee189fe5b59a2633367ea099dbca1bea65406141331c5",
+    "comparisons/wide_resnet50_2/comparison.json": "27b0b143801d9b64d2a24bc27962fda070dba0a3204f3ff586960a8eb0f99b3b",
+    "comparisons/opt_125m_single/comparison.json": "5b313dd92ba6937f9e88044a5d984c917782603a12b46292f000235cf642e4ca",
+    "comparisons/opt_1_3b/comparison.json": "323e115ea5fc12f0328f7152cf08c8d33eabde1ffbb3c6a0ff849e26d7345b80",
+    "comparisons/opt_2_7b/comparison.json": "b2d0a296b0548f6d4b3d0422788644d2eda0766811eb7d00aa66a27f7fd5730d",
+    "comparisons/opt_6_7b/comparison.json": "7ecc6fbf4197ed5157c7fc9f8e1abff0088c77b9343ec72ab98c6b1b65968135",
+    "comparisons/llama3_8b/comparison.json": "f3767a317f17ed25c493a02968a92ef9e95a1c161abeed0e8700d4c6d1747ff3"
+  },
+  "targeted_host_container_matches": {
+    "src/SystolicWS.cc": "c597a006853564b4bca8e02d726d06c7bcc1c30d126ea5feea19aef9340ba86a",
+    "src/SystolicWS.h": "ac1002382607da3ef9e5a1fb7776c7c58a3943715b6db73906f4a137d0f5ba7b",
+    "src/operations/Attention.cc": "b5afb44dd157979a90ef670a3e32eebc075d448830982e268067585bb54a2062",
+    "power_model/shared_sa_comparison.py": "20d7db93e6722f7a16ab9d80d7e892bf8536c181c20f402ec8d895d0af71c724",
+    "configs/systolic_ws_128x128_c4_booksim2_big_model.json": "00112af82c4f364d1b650deede53c35c670b1167f8134dab3a6c83b49e330b61"
+  },
+  "binary_sha256": {
+    "host": "ea837f50166c60752b4dac392fcff1ff2e263d142fdb3da17532024f3d6ea117",
+    "container": "770df3e0bab128a952e880917709a4930f8744b108995f03a71ecaa254af615d"
+  }
+}

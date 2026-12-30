@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and upstream ONNXim. Paper publication metadata is pending verification."
+type: software
+repository-code: "https://github.com/borut0/ONNXim-SA-Power-Gating"
+url: "https://github.com/borut0/ONNXim-SA-Power-Gating"
+title: "GreenSA: Static Power Management for NPU Systolic Arrays"
+authors:
+  - name: GreenSA contributors
+license: MIT
+keywords:
+  - systolic arrays
+  - neural processing units
+  - power gating
+  - data retention

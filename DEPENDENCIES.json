@@ -1,0 +1,27 @@
+{
+  "booksim": {
+    "revision": "1d69c9d9db190d130087471b373d12ed4605bf6e",
+    "tracked_worktree_modified": true,
+    "source": "tracked working-tree snapshot; untracked files excluded"
+  },
+  "onnx": {
+    "revision": "f7ee1ac60d06abe8e26c9b6bbe1e3db5286b614b",
+    "tracked_worktree_modified": false,
+    "source": "tracked working-tree snapshot; untracked files excluded"
+  },
+  "protobuf": {
+    "revision": "0dab03ba7bc438d7ba3eac2b2c1eb39ed520f928",
+    "tracked_worktree_modified": false,
+    "source": "tracked working-tree snapshot; untracked files excluded"
+  },
+  "ramulator2": {
+    "revision": "0d063011281a112da29e67cbd708308dd05e7e64",
+    "tracked_worktree_modified": true,
+    "source": "tracked working-tree snapshot; untracked files excluded"
+  },
+  "torch2timeloop": {
+    "revision": "1e36aa55072a7762579146aea19443ac5d782398",
+    "tracked_worktree_modified": false,
+    "source": "tracked working-tree snapshot; untracked files excluded"
+  }
+}

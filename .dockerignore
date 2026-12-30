@@ -1,0 +1,26 @@
+# Never send the whole research workspace to a Docker daemon.
+.git
+.aws
+.codex
+.agents
+.venv*
+build
+paper
+.paper_edit
+greensa_claude_revision
+greensa_ppt_assets
+models
+power_model/final_experiments
+power_model/workload_suite/raw
+power_model/asap7_cells
+power_model/hspice_inputs
+power_model/openroad
+artifacts
+dist
+**/*.log
+**/*.lib
+**/*.lib.gz
+**/*.db
+**/*.vcd
+**/__pycache__
+*.pptx
